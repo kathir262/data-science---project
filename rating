@@ -1,0 +1,17 @@
+import pandas as pd 
+import matplotlib.pyplot as plt
+import seaborn as sns
+df = pd.read_csv("Dataset .csv")
+df.head()
+df.info()
+df.describe()
+df.columns
+df.groupby(["Rating text","City"])["Average Cost for two"].mean().sort_values(ascending=False).head().plot(kind="bar")
+plt.title("average cost for two ")
+plt.xlabel("city")
+plt.ylabel("cost per city for two")
+plt.show()
+data = df.groupby("Cuisines")["Votes"].sum().reset_index()
+data[data["Votes"] != 0]
+
+
